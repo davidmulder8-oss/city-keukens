@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huisstijl – City Keukens</title>
+  <meta name="description" content="Huisstijlrichtlijnen van City Keukens: logo, kleur, typografie, knoppen, maatlijn en fotografie.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#161615">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Alleen voor deze documentatiepagina */
+    .hs-kop { padding: var(--s-20) 0 var(--s-16); }
+    .hs-kop h1 { max-width: 14ch; }
+    .hs-kop .lead { margin-top: var(--s-6); }
+    .hs-meta { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-8); margin-top: var(--s-12); font-size: var(--fs-14); line-height: 20px; color: var(--licht-3); font-variant-numeric: tabular-nums; }
+
+    .hs { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-16); padding-block: var(--s-20) var(--s-32); }
+    .hs-index { position: sticky; top: calc(var(--header-h) + var(--s-8)); align-self: start; }
+    .hs-index ol { list-style: none; display: grid; gap: var(--s-1); counter-reset: i; }
+    .hs-index a { display: flex; gap: var(--s-3); padding: var(--s-1) 0; font-size: var(--fs-14); line-height: 20px; color: var(--inkt-2); text-decoration: none; transition: color var(--t-kort) var(--ease); }
+    .hs-index a:hover { color: var(--inkt); }
+    .hs-index a span { width: 20px; color: var(--inkt-3); font-variant-numeric: tabular-nums; }
+    @media (max-width: 1023px) { .hs { grid-template-columns: 1fr; gap: 0; padding-top: var(--s-12); } .hs-index { display: none; } }
+
+    .hs-blok { padding-bottom: var(--s-24); margin-bottom: var(--s-24); border-bottom: 1px solid var(--lijn); }
+    .hs-blok:last-child { border: 0; margin: 0; padding: 0; }
+    .hs-blok > .label { display: flex; gap: var(--s-3); }
+    .hs-blok > .label span { color: var(--brons); font-variant-numeric: tabular-nums; }
+    .hs-blok > h2 { margin-bottom: var(--s-5); }
+    .hs-blok > .lead { margin-bottom: var(--s-12); }
+    .hs-sub { font-family: var(--tekst); font-size: var(--fs-16); line-height: 24px; font-weight: 500; margin: var(--s-12) 0 var(--s-4); }
+
+    .regels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); margin-top: var(--s-8); }
+    .regels li { padding-top: var(--s-4); border-top: 1px solid var(--lijn-sterk); font-size: var(--fs-16); line-height: 24px; color: var(--inkt-2); }
+    .regels b { display: block; font-weight: 500; color: var(--inkt); margin-bottom: var(--s-1); }
+    .regels .niet b { color: #8a2f22; }
+    @media (max-width: 599px) { .regels { grid-template-columns: 1fr; } }
+
+    /* Logo */
+    .logo-vlakken { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s-4); }
+    .logo-vlak { position: relative; display: grid; place-items: center; min-height: 280px; border-radius: var(--r-2); background: var(--nacht-900); overflow: hidden; }
+    .logo-vlak .logo { --h: 48px; }
+    .logo-vlak--foto img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .logo-vlak--foto::after { content: ""; position: absolute; inset: 0; background: rgba(15, 15, 14, 0.55); }
+    .logo-vlak--foto .logo { position: relative; z-index: 1; --h: 32px; }
+    .logo-vlak figcaption { position: absolute; left: var(--s-4); bottom: var(--s-3); z-index: 1; font-size: var(--fs-12); line-height: 16px; color: var(--licht-3); }
+    .vrijruimte { position: relative; padding: 26px; outline: 1px dashed rgba(220, 180, 67, 0.55); }
+    .vrijruimte::after { content: "x"; position: absolute; top: 4px; left: 8px; font-size: var(--fs-12); line-height: 16px; color: var(--geel); font-variant-numeric: tabular-nums; }
+    @media (max-width: 767px) { .logo-vlakken { grid-template-columns: 1fr; } .logo-vlak { min-height: 200px; } .logo-vlak .logo { --h: 32px; } }
+
+    /* Kleur */
+    .stalen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
+    .staal { border-radius: var(--r-2); overflow: hidden; background: var(--steen-0); border: 1px solid var(--lijn); }
+    .staal-vlak { height: 120px; display: flex; align-items: flex-end; padding: var(--s-3); font-size: var(--fs-12); line-height: 16px; font-variant-numeric: tabular-nums; }
+    .staal-tekst { padding: var(--s-3) var(--s-3) var(--s-4); }
+    .staal-tekst b { display: block; font-size: var(--fs-14); line-height: 20px; font-weight: 500; }
+    .staal-tekst code { font-family: var(--tekst); font-size: var(--fs-14); line-height: 20px; color: var(--inkt-2); font-variant-numeric: tabular-nums; }
+    .staal-tekst p { margin-top: var(--s-1); font-size: var(--fs-12); line-height: 16px; color: var(--inkt-3); }
+    .staal--groot { grid-column: span 2; }
+    .staal--groot .staal-vlak { height: 184px; }
+    @media (max-width: 1023px) { .stalen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .verhouding { display: flex; height: 40px; border-radius: var(--r-1); overflow: hidden; margin-top: var(--s-4); }
+    .verhouding span { display: flex; align-items: center; padding: 0 var(--s-3); font-size: var(--fs-12); line-height: 16px; white-space: nowrap; overflow: hidden; }
+
+    /* Typografie */
+    .type-rij { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: var(--s-6); align-items: baseline; padding: var(--s-6) 0; border-top: 1px solid var(--lijn); }
+    .type-rij:last-child { border-bottom: 1px solid var(--lijn); }
+    .type-meta { font-size: var(--fs-12); line-height: 16px; color: var(--inkt-3); font-variant-numeric: tabular-nums; }
+    .type-meta b { display: block; font-size: var(--fs-14); line-height: 20px; font-weight: 500; color: var(--inkt); margin-bottom: var(--s-1); }
+    @media (max-width: 767px) { .type-rij { grid-template-columns: 1fr; gap: var(--s-3); } }
+    .letters { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+    .letter { padding: var(--s-6); border-radius: var(--r-2); background: var(--steen-0); border: 1px solid var(--lijn); }
+    .letter .groot { font-size: 96px; line-height: 1; letter-spacing: -0.02em; }
+    .letter .naam { margin-top: var(--s-6); font-size: var(--fs-16); line-height: 24px; font-weight: 500; }
+    .letter p { font-size: var(--fs-14); line-height: 20px; color: var(--inkt-2); margin-top: var(--s-1); }
+    @media (max-width: 767px) { .letters { grid-template-columns: 1fr; } .letter .groot { font-size: 72px; } }
+
+    /* Tokens */
+    .tokens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+    .token { padding: var(--s-5); border-radius: var(--r-2); background: var(--steen-0); border: 1px solid var(--lijn); }
+    .token h3 { font-family: var(--tekst); font-size: var(--fs-14); line-height: 20px; font-weight: 500; margin-bottom: var(--s-4); }
+    .token dl { display: grid; grid-template-columns: auto 1fr; gap: var(--s-2) var(--s-4); font-size: var(--fs-14); line-height: 20px; font-variant-numeric: tabular-nums; }
+    .token dt { color: var(--inkt-3); }
+    .ruimte-balk { display: flex; align-items: center; gap: var(--s-3); }
+    .ruimte-balk i { display: block; height: 8px; background: var(--brons); border-radius: 1px; }
+    .radius-demo { display: flex; gap: var(--s-4); margin-top: var(--s-2); }
+    .radius-demo div { width: 48px; height: 48px; border: 1px solid var(--inkt-2); }
+    @media (max-width: 1023px) { .tokens { grid-template-columns: 1fr; } }
+
+    /* Componenten */
+    .demo { padding: var(--s-8); border-radius: var(--r-2); border: 1px solid var(--lijn); background: var(--steen-0); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+    .demo.donker { background: var(--nacht-900); border-color: transparent; }
+    .demo + .demo { margin-top: var(--s-4); }
+    .demo-note { flex-basis: 100%; font-size: var(--fs-12); line-height: 16px; color: var(--inkt-3); }
+    .demo.donker .demo-note { color: var(--licht-3); }
+    .demo .wa { position: static; }
+
+    /* Maatlijn */
+    .maat-demo { display: grid; gap: var(--s-8); padding: var(--s-10) var(--s-8); border-radius: var(--r-2); background: var(--steen-0); border: 1px solid var(--lijn); }
+    .maat-demo.donker { background: var(--nacht-900); border-color: transparent; }
+    .maat-anatomie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-6); }
+    .maat-anatomie li { font-size: var(--fs-14); line-height: 20px; color: var(--inkt-2); padding-top: var(--s-3); border-top: 1px solid var(--lijn-sterk); }
+    .maat-anatomie b { display: block; font-weight: 500; color: var(--inkt); }
+    @media (max-width: 767px) { .maat-anatomie { grid-template-columns: 1fr; } }
+
+    /* Fotografie */
+    .fotos { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s-4); align-items: start; }
+    .fotos figure:nth-child(1) { grid-column: 1 / span 8; }
+    .fotos figure:nth-child(2) { grid-column: 9 / -1; }
+    .fotos figure:nth-child(3) { grid-column: 1 / span 4; }
+    .fotos figure:nth-child(4) { grid-column: 5 / -1; }
+    .fotos .foto { aspect-ratio: 3 / 2; }
+    .fotos figure:nth-child(2) .foto, .fotos figure:nth-child(3) .foto { aspect-ratio: 4 / 5; }
+    .fotos figure:nth-child(1) .foto { aspect-ratio: auto; }
+    .fotos figure:nth-child(1) .foto img { aspect-ratio: 3 / 2; }
+    .fotos figcaption { margin-top: var(--s-3); font-size: var(--fs-14); line-height: 20px; color: var(--inkt-2); }
+    .fotos figcaption b { font-weight: 500; color: var(--inkt); }
+    @media (max-width: 767px) { .fotos figure:nth-child(n) { grid-column: 1 / -1; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Naar inhoud</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img src="img/Logo-City-Keukens-website-wit-1.png" alt="City Keukens" width="462" height="180"></a>
+    <ul class="nav-links" id="menu">
+      <li><a href="#logo">Logo</a></li>
+      <li><a href="#kleur">Kleur</a></li>
+      <li><a href="#typografie">Typografie</a></li>
+      <li><a href="#elementen">Elementen</a></li>
+      <li><a href="#maatlijn">Maatlijn</a></li>
+      <li><a href="#fotografie">Fotografie</a></li>
+    </ul>
+    <a class="btn btn-primair btn-klein nav-cta" href="index.html">Naar de website</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-tekst sr-only">Menu</span><span class="streep" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hs-kop donker">
+    <div class="wrap">
+      <p class="label">Huisstijl · versie 1.2</p>
+      <h1>Precies, zelfverzekerd en rustig warm</h1>
+      <p class="lead">De bouwstenen van City Keukens: logo, kleur, letter, ruimte en beeld. De chrome blijft stil, zodat de keukens zelf de rijkdom dragen. De maatlijn van de technische tekening is het ene detail dat alleen bij ons hoort.</p>
+      <p class="maat maat--donker" style="margin-top: var(--s-12)">Showroom en tekentafel</p>
+      <div class="hs-meta"><span>Koppen: Archivo</span><span>Tekst: Geist</span><span>Accent: #DCB443</span><span>Raster: 4 px</span></div>
+    </div>
+  </div>
+
+  <div class="wrap hs">
+    <nav class="hs-index" aria-label="Inhoud huisstijl">
+      <ol>
+        <li><a href="#logo"><span>01</span>Logo</a></li>
+        <li><a href="#kleur"><span>02</span>Kleur</a></li>
+        <li><a href="#typografie"><span>03</span>Typografie</a></li>
+        <li><a href="#ruimte"><span>04</span>Ruimte en vorm</a></li>
+        <li><a href="#elementen"><span>05</span>Knoppen en elementen</a></li>
+        <li><a href="#maatlijn"><span>06</span>Maatlijn</a></li>
+        <li><a href="#fotografie"><span>07</span>Fotografie</a></li>
+      </ol>
+    </nav>
+
+    <div>
+      <!-- 01 Logo -->
+      <section id="logo" class="hs-blok" aria-labelledby="t-logo">
+        <p class="label"><span>01</span>Logo</p>
+        <h2 id="t-logo">Het woordmerk, wit op donker</h2>
+        <p class="lead">Het bestaande logo blijft het logo. Het is wit met het gele streepje achter &amp; Maatwerk en staat daarom altijd op nacht-900 of op een donkere, rustige foto.</p>
+        <div class="logo-vlakken">
+          <figure class="logo-vlak">
+            <span class="vrijruimte"><span class="logo"><img src="img/Logo-City-Keukens-website-wit-1.png" alt="City Keukens logo op nacht-900" width="462" height="180"></span></span>
+            <figcaption>Vrije ruimte x = hoogte van de C rondom</figcaption>
+          </figure>
+          <figure class="logo-vlak logo-vlak--foto">
+            <img class="bg" src="img/modern-zwart/By-Tess-Fotografie-60-Large.jpg" alt="" width="1620" height="1080" loading="lazy">
+            <span class="logo"><img src="img/Logo-City-Keukens-website-wit-1.png" alt="City Keukens logo op een gedimde foto" width="462" height="180"></span>
+            <figcaption>Op foto: 55% nacht-950 erover</figcaption>
+          </figure>
+        </div>
+        <ul class="regels">
+          <li><b>Minimale hoogte</b>Woordmerk 24 px hoog op schermen, 26 px in de header mobiel, 30 px vanaf desktop.</li>
+          <li><b>Bestand</b>Logo-City-Keukens-website-wit-1.png voor de liggende vorm, Logo-City-Keukens-wit.png voor de gestapelde vorm.</li>
+          <li class="niet"><b>Niet doen</b>Het logo op een lichte achtergrond, in een andere kleur, met schaduw of gloed, of uitgerekt.</li>
+          <li class="niet"><b>Niet doen</b>Het geel uit het logo als vlakvulling achter tekstblokken of als achtergrond van secties.</li>
+        </ul>
+      </section>
+
+      <!-- 02 Kleur -->
+      <section id="kleur" class="hs-blok" aria-labelledby="t-kleur">
+        <p class="label"><span>02</span>Kleur</p>
+        <h2 id="t-kleur">Steen, nacht en één accent</h2>
+        <p class="lead">Neutrals licht getint naar warm grijs natuursteen. Het geel komt uit het logo en wordt spaarzaam ingezet: de primaire knop, de eindstreepjes van de maatlijn en de focusrand.</p>
+
+        <div class="stalen">
+          <div class="staal staal--groot"><div class="staal-vlak" style="background:#161615;color:#ada89f">Paginagrond donker</div><div class="staal-tekst"><b>Nacht 900</b><code>#161615</code><p>Header, werkwijze, contact. Tekst licht 15.1:1</p></div></div>
+          <div class="staal staal--groot"><div class="staal-vlak" style="background:#f3f1ed;color:#64605a;box-shadow:inset 0 -1px 0 rgba(27,26,24,.1)">Paginagrond licht</div><div class="staal-tekst"><b>Steen 50</b><code>#F3F1ED</code><p>Standaard paginagrond. Inkt 15.4:1</p></div></div>
+          <div class="staal"><div class="staal-vlak" style="background:#dcb443;color:#1b1a18">Inkt op geel 8.8:1</div><div class="staal-tekst"><b>Geel</b><code>#DCB443</code><p>Accent uit het logo. Alleen met inkt erop</p></div></div>
+          <div class="staal"><div class="staal-vlak" style="background:#6f5a1e;color:#f3f1ed">Brons</div><div class="staal-tekst"><b>Brons</b><code>#6F5A1E</code><p>Accent als lijn of tekst op licht, 5.9:1</p></div></div>
+          <div class="staal"><div class="staal-vlak" style="background:#1b1a18;color:#ada89f">Inkt</div><div class="staal-tekst"><b>Inkt</b><code>#1B1A18</code><p>Primaire tekst op licht</p></div></div>
+          <div class="staal"><div class="staal-vlak" style="background:#e9e6e0;color:#64605a">Steen 100</div><div class="staal-tekst"><b>Steen 100</b><code>#E9E6E0</code><p>Verhoogde secties</p></div></div>
+        </div>
+
+        <h3 class="hs-sub">Volledige ramp</h3>
+        <div class="stalen">
+          <div class="staal"><div class="staal-vlak" style="background:#fbfaf8;box-shadow:inset 0 -1px 0 rgba(27,26,24,.1)"></div><div class="staal-tekst"><b>Steen 0</b><code>#FBFAF8</code><p>Kaarten en panelen</p></div></div>
+          <div class="staal"><div class="staal-vlak" style="background:#d9d5cd"></div><div class="staal-tekst"><b>Steen 200</b><code>#D9D5CD</code><p>Beeld tijdens laden</p></div></div>
+          <div class="staal"><div class="staal-vlak" style="background:#4f4b45"></div><div class="staal-tekst"><b>Inkt 2</b><code>#4F4B45</code><p>Secundaire tekst, 7.7:1</p></div></div>
+          <div class="staal"><div class="staal-vlak" style="background:#64605a"></div><div class="staal-tekst"><b>Inkt 3</b><code>#64605A</code><p>Bijschrift en meta, 5.0:1</p></div></div>
+          <div class="staal"><div class="staal-vlak" style="background:#0f0f0e"></div><div class="staal-tekst"><b>Nacht 950</b><code>#0F0F0E</code><p>Footer, hero-grond</p></div></div>
+          <div class="staal"><div class="staal-vlak" style="background:#1e1d1b"></div><div class="staal-tekst"><b>Nacht 800</b><code>#1E1D1B</code><p>Paneel op donker</p></div></div>
+          <div class="staal"><div class="staal-vlak" style="background:#edeae4;box-shadow:inset 0 -1px 0 rgba(27,26,24,.1)"></div><div class="staal-tekst"><b>Licht</b><code>#EDEAE4</code><p>Primaire tekst op donker</p></div></div>
+          <div class="staal"><div class="staal-vlak" style="background:#ada89f"></div><div class="staal-tekst"><b>Licht 2</b><code>#ADA89F</code><p>Secundaire tekst op donker, 7.7:1</p></div></div>
+        </div>
+
+        <h3 class="hs-sub">Verhouding op een pagina</h3>
+        <div class="verhouding" aria-label="Ongeveer 62 procent steen, 30 procent nacht, 6 procent inkt, 2 procent geel">
+          <span style="flex:62;background:#f3f1ed;color:#64605a;box-shadow:inset 0 0 0 1px rgba(27,26,24,.1)">Steen 62%</span>
+          <span style="flex:30;background:#161615;color:#ada89f">Nacht 30%</span>
+          <span style="flex:6;background:#1b1a18;color:#ada89f">6%</span>
+          <span style="flex:2;background:#dcb443"></span>
+        </div>
+        <ul class="regels">
+          <li><b>Lijnen</b>Haarlijnen zijn de tekstkleur op 10% (rustig) of 22% (nadruk). Nooit gekleurde randen.</li>
+          <li class="niet"><b>Niet doen</b>Kleurverlopen tussen tinten, gloed, gekleurde schaduwen of geel als tekst op licht.</li>
+        </ul>
+      </section>
+
+      <!-- 03 Typografie -->
+      <section id="typografie" class="hs-blok" aria-labelledby="t-type">
+        <p class="label"><span>03</span>Typografie</p>
+        <h2 id="t-type">Twee schreefloze letters: krachtig en precies</h2>
+        <p class="lead">Archivo voor koppen: een stevige grotesk met een zakelijke, zelfverzekerde uitstraling die past bij een serieus keukenbedrijf. Geist voor alle tekst en cijfers: helder als een maatvoering op tekening. Gewichten 400 en 500, 600 alleen bij uitzondering.</p>
+        <div class="letters">
+          <div class="letter"><div class="groot display" style="letter-spacing:-0.03em">Aa</div><p class="naam">Archivo</p><p>Koppen h1 tot h3 en kaarttitels · gewicht 500 · Google Fonts</p></div>
+          <div class="letter"><div class="groot" style="font-family:var(--tekst);letter-spacing:-0.03em">Aa</div><p class="naam">Geist</p><p>Tekst, labels, knoppen, cijfers (tabulair) · 400 en 500 · Google Fonts</p></div>
+        </div>
+        <h3 class="hs-sub">Schaal</h3>
+        <div>
+          <div class="type-rij"><div class="type-meta"><b>H1</b>Archivo 44 → 84 · 500<br>regel 1.02 · −0.035em</div><div style="font-family:var(--display);font-weight:500;font-size:var(--fs-h1);line-height:1.02;letter-spacing:-0.035em">Keukens op maat</div></div>
+          <div class="type-rij"><div class="type-meta"><b>H2</b>Archivo 32 → 56 · 500<br>regel 1.06 · −0.03em</div><div style="font-family:var(--display);font-weight:500;font-size:var(--fs-h2);line-height:1.06;letter-spacing:-0.03em">Eén adviseur, van tekening tot montage</div></div>
+          <div class="type-rij"><div class="type-meta"><b>H3</b>Archivo 22 / 30 · 500 · stappen 24 / 32</div><h3>Kennismaking</h3></div>
+          <div class="type-rij"><div class="type-meta"><b>Lead</b>Geist 20 / 32 · inkt 2</div><p class="lead">Geen standaardmaten en geen modules.</p></div>
+          <div class="type-rij"><div class="type-meta"><b>Tekst</b>Geist 17 / 28</div><p>We werken niet met standaardmaten. Daardoor sluit uw keuken aan op de muren en hoeken die er werkelijk zijn.</p></div>
+          <div class="type-rij"><div class="type-meta"><b>Label</b>Geist 14 / 20 · 500</div><p class="label" style="margin:0">Werkwijze</p></div>
+          <div class="type-rij"><div class="type-meta"><b>Meta</b>Geist 12 / 16 · tabulair</div><p class="maat" style="max-width:240px">6 foto's</p></div>
+        </div>
+        <ul class="regels">
+          <li><b>Hoofdletters</b>Zinsopbouw overal. Geen labels in kapitalen met spatiëring.</li>
+          <li><b>Cijfers</b>Altijd tabulair: 0416-724 624, 09:00–17:00.</li>
+          <li class="niet"><b>Niet doen</b>Vet (700+) in koppen, cursief als nadruk, negatieve spatiëring onder 16 px.</li>
+          <li class="niet"><b>Niet doen</b>Archivo voor lopende tekst, of een derde lettertype naast Archivo en Geist.</li>
+        </ul>
+      </section>
+
+      <!-- 04 Ruimte en vorm -->
+      <section id="ruimte" class="hs-blok" aria-labelledby="t-ruimte">
+        <p class="label"><span>04</span>Ruimte en vorm</p>
+        <h2 id="t-ruimte">Een raster van 4 px, kleine radii</h2>
+        <p class="lead">Alle maten zijn veelvouden van 4. Hoeken blijven strak, zoals een goed afgewerkt front. Diepte komt uit vlakstappen en haarlijnen, niet uit schaduw.</p>
+        <div class="tokens">
+          <div class="token"><h3>Ruimte</h3>
+            <dl>
+              <dt>4</dt><dd class="ruimte-balk"><i style="width:4px"></i></dd>
+              <dt>8</dt><dd class="ruimte-balk"><i style="width:8px"></i></dd>
+              <dt>16</dt><dd class="ruimte-balk"><i style="width:16px"></i></dd>
+              <dt>24</dt><dd class="ruimte-balk"><i style="width:24px"></i></dd>
+              <dt>32</dt><dd class="ruimte-balk"><i style="width:32px"></i></dd>
+              <dt>48</dt><dd class="ruimte-balk"><i style="width:48px"></i></dd>
+              <dt>64</dt><dd class="ruimte-balk"><i style="width:64px"></i></dd>
+              <dt>128</dt><dd class="ruimte-balk"><i style="width:128px"></i></dd>
+              <dt>160</dt><dd class="ruimte-balk"><i style="width:160px"></i></dd>
+            </dl>
+          </div>
+          <div class="token"><h3>Layout</h3>
+            <dl>
+              <dt>Max. breedte</dt><dd>1312</dd>
+              <dt>Paginarand</dt><dd>16 · 32 · 56</dd>
+              <dt>Kolommen</dt><dd>12, goot 24 · 32</dd>
+              <dt>Sectie</dt><dd>80 · 112 · 160</dd>
+              <dt>Header</dt><dd>64 · 72 · 80</dd>
+              <dt>Knop</dt><dd>52, klein 40</dd>
+              <dt>Veld</dt><dd>48</dd>
+            </dl>
+          </div>
+          <div class="token"><h3>Vorm en beweging</h3>
+            <dl>
+              <dt>Radius 1</dt><dd>4 · knop, veld, foto</dd>
+              <dt>Radius 2</dt><dd>8 · paneel</dd>
+              <dt>Schaduw</dt><dd>alleen zwevend</dd>
+              <dt>Curve</dt><dd>0.22, 1, 0.36, 1</dd>
+              <dt>Duur</dt><dd>150 · 200 · 480 · 600 ms<br>tekening 1400 ms</dd>
+            </dl>
+            <div class="radius-demo" aria-hidden="true"><div style="border-radius:4px"></div><div style="border-radius:8px"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 Elementen -->
+      <section id="elementen" class="hs-blok" aria-labelledby="t-elem">
+        <p class="label"><span>05</span>Knoppen en elementen</p>
+        <h2 id="t-elem">Eén primaire actie per scherm</h2>
+        <p class="lead">Geel met inkt is de primaire actie: altijd zichtbaar rechts in de header als Afspraak maken. Daarnaast hooguit één lijnknop. Direct onder de hero staat de showroombalk met adres, de tijd van vandaag, route en afspraak. De WhatsApp-knop is rond, antraciet en draagt het officiële beeldmerk in WhatsApp-groen.</p>
+        <div class="demo">
+          <a class="btn btn-primair" href="#elementen">Plan een afspraak</a>
+          <a class="btn btn-lijn" href="#elementen">Bekijk projecten</a>
+          <a class="link-pijl" href="#elementen">Bekijk alle projecten <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button class="filter" type="button" aria-pressed="true">Alle <span class="aantal">169</span></button>
+          <button class="filter" type="button" aria-pressed="false">Modern <span class="aantal">56</span></button>
+          <p class="demo-note">Op licht · knop 52 hoog, radius 4, Geist 16/500 · filter 40 hoog</p>
+        </div>
+        <div class="demo donker">
+          <a class="btn btn-primair" href="#elementen">Afspraak maken</a>
+          <a class="btn btn-lijn" href="#elementen">Bel 0416-724 624</a>
+          <a class="wa" href="https://wa.link/pek6fw" target="_blank" rel="noopener" aria-label="Stuur City Keukens een WhatsApp-bericht"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+          <p class="demo-note">Op donker · lijnknop met licht op 24% · WhatsApp 56 × 56, nacht-900, beeldmerk #25D366 (9.7:1)</p>
+        </div>
+        <ul class="regels">
+          <li><b>Hover en focus</b>Hover is een kleur- of vlakstap in 150 ms. Focus is een zichtbare rand van 2 px in brons op licht en geel op donker.</li>
+          <li><b>Formulieren</b>Velden 48 hoog, label erboven in Geist 14, focusrand in geel.</li>
+          <li><b>Showroombalk</b>Nacht-950 direct onder de hero, drie cellen met haarlijnen ertussen: adres, de tijd van vandaag met een uitklapper voor alle openingstijden, en Route plannen · telefoon · Afspraak maken als stille links met lijniconen. Niet op de foto zelf.</li>
+          <li><b>Openingstijden</b>Overal dezelfde vier regels: Maandag t/m vrijdag 09:00–17:00 · Zaterdag op afspraak · &#39;s Avonds op afspraak · Zondag gesloten.</li>
+          <li><b>Stijlentabs</b>Lijst van tabs in Archivo 20 met haarlijnen. De actieve tab krijgt een korte maatlijn in brons; de foto ernaast wisselt met een crossfade van 600 ms. Pijltjestoetsen, Home en End.</li>
+          <li><b>Intermezzo</b>Eén foto rand tot rand met één zin in Archivo 32 → 72. Maximaal één per pagina.</li>
+          <li><b>CTA-band en footer</b>Nacht-950 boven de footer: maatlijn, kop, lead, primaire knop en bel-knop. Footer in vijf kolommen: merk, Aanbod, Over City Keukens, Showroom, Openingstijden.</li>
+        </ul>
+      </section>
+
+      <!-- 06 Maatlijn -->
+      <section id="maatlijn" class="hs-blok" aria-labelledby="t-maat">
+        <p class="label"><span>06</span>Maatlijn</p>
+        <h2 id="t-maat">De signatuur: een maatlijn van de tekentafel</h2>
+        <p class="lead">Een haarlijn met eindstreepjes en een label in het midden, zoals de maatvoering op een technische tekening. Spaarzaam en altijd op dezelfde manier: als bijschrift onder een foto, boven een reeks stappen, bij projecttellers en als actieve-tabmarkering. Op één plek mag hij groot: de lijntekening in Van tekening tot keuken.</p>
+        <div class="maat-demo">
+          <p class="maat">Ingemeten op de millimeter</p>
+          <p class="maat" style="max-width:360px">6 foto's</p>
+          <p class="maat maat--links">Werkplaats Veen</p>
+        </div>
+        <div class="maat-demo donker" style="margin-top: var(--s-4)">
+          <p class="maat">Getekend, gemaakt en gemonteerd door één persoon</p>
+        </div>
+        <ul class="maat-anatomie">
+          <li><b>Lijn</b>1 px, tekstkleur op 22% (licht) of 24% (donker)</li>
+          <li><b>Eindstreepjes</b>9 px hoog, brons op licht, geel op donker</li>
+          <li><b>Label</b>Geist 12/16, 500, tabulair, gedempte kleur</li>
+        </ul>
+        <ul class="regels">
+          <li><b>Labels</b>Neutrale bijschriften of tellers. De lijn is grafisch, geen echte maatvoering.</li>
+          <li><b>Lijntekening</b>Vooraanzicht in inline SVG op tekenpapier (steen-0 met een raster van 24 px op 3.5%). Constructie in inkt 1.75, fronten in inkt-2 1.25, details 1, maatlijnen en genummerde markeringen in brons. Geen getallen: de nummers verwijzen naar een legenda in Geist 14. Tekent zich één keer bij in beeld scrollen (1400 ms, gestaffeld); met reduced motion direct zichtbaar.</li>
+          <li class="niet"><b>Niet doen</b>Verzonnen afmetingen als feit tonen, of de maatlijn als decoratie bij elke kop.</li>
+        </ul>
+      </section>
+
+      <!-- 07 Fotografie -->
+      <section id="fotografie" class="hs-blok" aria-labelledby="t-foto">
+        <p class="label"><span>07</span>Fotografie</p>
+        <h2 id="t-foto">De keukens dragen de rijkdom</h2>
+        <p class="lead">Echte projectfoto's, groot en rustig. Geen stockbeeld, geen filters, geen tekst in beeld. Wisselende formaten in een redactionele opbouw in plaats van rijen gelijke kaartjes.</p>
+        <div class="fotos">
+          <figure><div class="foto"><img src="img/modern-zwart/By-Tess-Fotografie-59-Large.jpg" alt="Zwarte maatkeuken met kookeiland onder witte balken" width="1620" height="1080" loading="lazy"></div><figcaption><b>Ruimte</b> · het hele interieur, rechte verticalen, daglicht</figcaption></figure>
+          <figure><div class="foto"><img src="img/landelijk/FH2007_4205-Large.jpg" alt="Staande foto van een landelijke keuken" width="720" height="1080" loading="lazy"></div><figcaption><b>Staand</b> · één wand of kast</figcaption></figure>
+          <figure><div class="foto"><img src="img/modern-zwart/By-Tess-Fotografie-60-Large.jpg" alt="Detail van een werkblad en greep" width="1620" height="1080" loading="lazy"></div><figcaption><b>Detail</b> · werkblad, beslag, naad</figcaption></figure>
+          <figure><div class="foto"><img src="img/By-Tess-Fotografie-13-Large-1.jpg" alt="Eiken wandkast op maat over de volle breedte van een kamer" width="1620" height="1080" loading="lazy"></div><figcaption><b>Maatwerk</b> · het meubel in zijn ruimte, van muur tot muur</figcaption></figure>
+        </div>
+        <ul class="regels">
+          <li><b>Hero</b>Rand tot rand, donkere neutrale overloop onderaan zodat tekst 4.5:1 haalt. Kies een foto met een rustig vlak voor de kop.</li>
+          <li><b>Techniek</b>Vaste breedte en hoogte of aspect-ratio op elk beeld, lazy laden onder de vouw, radius 4.</li>
+          <li><b>Voorkeur</b>Donkere fronten, natuursteen, eikenfineer en zwart beslag. Rommel op het werkblad liever weg.</li>
+          <li class="niet"><b>Niet doen</b>Gekleurde filters, vignet, korrel, tekst of logo in de foto.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-raster">
+      <div class="footer-merk"><a class="logo" href="index.html"><img src="img/Logo-City-Keukens-website-wit-1.png" alt="City Keukens" width="462" height="180" loading="lazy"></a></div>
+      <nav class="footer-kol" aria-label="Footer"><ul><li><a href="index.html">Website</a></li><li><a href="projecten.html">Projecten</a></li><li><a href="#main">Naar boven</a></li></ul></nav>
+    </div>
+    <p class="footer-regel">Huisstijl City Keukens · versie 1.2 · <span class="jaar">2026</span></p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

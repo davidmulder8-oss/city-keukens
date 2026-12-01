@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projecten – City Keukens</title>
+  <meta name="description" content="Landelijke en moderne keukens, kasten en interieur op maat, gemaakt door City Keukens in Veen.">
+  <meta name="theme-color" content="#161615">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Naar inhoud</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><img src="img/Logo-City-Keukens-website-wit-1.png" alt="City Keukens" width="462" height="180"></a>
+    <ul class="nav-links" id="menu">
+      <li><a href="index.html#keukens">Keukens</a></li>
+      <li><a href="index.html#werkwijze">Werkwijze</a></li>
+      <li><a href="projecten.html" aria-current="page">Projecten</a></li>
+      <li><a href="index.html#maatwerk">Maatwerk</a></li>
+      <li><a href="index.html#over-ons">Over ons</a></li>
+      <li class="nav-contact"><a href="index.html#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-primair btn-klein nav-cta" href="index.html#contact">Afspraak maken</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-tekst sr-only">Menu</span><span class="streep" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="pagina-kop">
+    <div class="wrap">
+      <p class="label">Projecten</p>
+      <h1>Keukens en maatwerk uit onze werkplaats</h1>
+      <p class="lead">Elke keuken op deze pagina is gemaakt voor één woning en past alleen daar. Klik op een foto voor een grotere weergave.</p>
+      <p class="maat">Geen standaardmaat</p>
+    </div>
+  </div>
+
+  <section class="sectie sectie--direct" aria-label="Foto's">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter op stijl">
+        <button class="filter" type="button" data-filter="alle" aria-pressed="true">Alle</button>
+        <button class="filter" type="button" data-filter="landelijk" aria-pressed="false">Landelijk</button>
+        <button class="filter" type="button" data-filter="modern" aria-pressed="false">Modern</button>
+        <button class="filter" type="button" data-filter="rustiek" aria-pressed="false">Hout &amp; rustiek</button>
+        <button class="filter" type="button" data-filter="wandkast" aria-pressed="false">Kasten en maatwerk</button>
+      </div>
+      <div class="galerij" id="galerij"></div>
+    </div>
+  </section>
+
+  <section class="sectie donker" aria-labelledby="cta-titel">
+    <div class="wrap raster cta">
+      <div>
+        <h2 id="cta-titel">Iets anders in gedachten?</h2>
+        <p class="lead">We werken zonder standaardmodules, dus we beginnen bij uw idee. Plan een vrijblijvende afspraak in de showroom of bij u thuis.</p>
+      </div>
+      <div class="cta-acties">
+        <a class="btn btn-primair" href="index.html#contact">Plan een afspraak</a>
+        <a class="btn btn-lijn cijfer" href="tel:+31416724624">Bel 0416-724 624</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-raster">
+      <div class="footer-merk">
+        <a class="logo" href="index.html"><img src="img/Logo-City-Keukens-website-wit-1.png" alt="City Keukens" width="462" height="180" loading="lazy"></a>
+        <p>Keukens, kasten en interieur op maat. Ontworpen en gebouwd in Veen, nabij Den Bosch.</p>
+      </div>
+      <nav class="footer-kol" aria-labelledby="f-aanbod">
+        <h2 id="f-aanbod">Aanbod</h2>
+        <ul><li><a href="index.html#keukens">Keukens</a></li><li><a href="index.html#maatwerk">Maatwerk</a></li><li><a href="projecten.html">Projecten</a></li></ul>
+      </nav>
+      <nav class="footer-kol" aria-labelledby="f-over">
+        <h2 id="f-over">Over City Keukens</h2>
+        <ul><li><a href="index.html#werkwijze">Werkwijze</a></li><li><a href="index.html#over-ons">Over ons</a></li><li><a href="index.html#contact">Contact</a></li></ul>
+      </nav>
+      <div class="footer-kol">
+        <h2>Showroom</h2>
+        <ul>
+          <li>Veensesteeg 16G<br>4264 KG Veen</li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Veensesteeg+16G+4264+KG+Veen" target="_blank" rel="noopener">Route plannen</a></li>
+          <li><a class="cijfer" href="tel:+31416724624">0416-724 624</a></li>
+          <li><a href="mailto:info@citykeukens.nl">info@citykeukens.nl</a></li>
+        </ul>
+      </div>
+      <div class="footer-kol">
+        <h2>Openingstijden</h2>
+        <dl class="tijden tijden--klein">
+          <dt>Maandag t/m vrijdag</dt><dd>09:00–17:00</dd>
+          <dt>Zaterdag</dt><dd>Op afspraak</dd>
+          <dt>'s Avonds</dt><dd>Op afspraak</dd>
+          <dt>Zondag</dt><dd>Gesloten</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="footer-regel">© <span class="jaar">2026</span> City Keukens · Veensesteeg 16G, 4264 KG Veen · 0416-724 624</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.link/pek6fw" target="_blank" rel="noopener" aria-label="Stuur City Keukens een WhatsApp-bericht" title="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+
+<script src="data.js"></script>
+<script src="img-maten.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
