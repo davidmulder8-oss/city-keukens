@@ -80,7 +80,7 @@
   --t-menu: 200ms;
   --t-entree: 480ms;
   --t-wissel: 600ms;
-  --t-teken: 1400ms;
+  --t-teken: 3000ms;
 }
 @media (min-width: 768px)  { :root { --rand: 32px; --sectie: 112px; --header-h: 72px; } }
 @media (min-width: 1200px) { :root { --rand: 56px; --sectie: 160px; --header-h: 80px; } }
@@ -375,8 +375,9 @@ figure figcaption.maat, .foto + .maat { margin-top: var(--s-4); }
 /* De tekening tekent zich één keer bij in beeld scrollen (alleen met JS en zonder reduced motion) */
 .tekening.klaar .lijnen > * { stroke-dasharray: 1; stroke-dashoffset: 1; }
 .tekening.klaar .vlak { opacity: 0; }
-.tekening.teken .lijnen > * { stroke-dashoffset: 0; transition: stroke-dashoffset var(--t-teken) var(--ease) calc(var(--d, 0) * 1ms); }
-.tekening.teken .vlak { opacity: 1; transition: opacity var(--t-wissel) var(--ease) calc(var(--d, 0) * 1ms); }
+/* Rustig tempo, zodat je de pen ziet tekenen: ±3 s per lijngroep, groepen ruim na elkaar (totaal ±7 s) */
+.tekening.teken .lijnen > * { stroke-dashoffset: 0; transition: stroke-dashoffset var(--t-teken) cubic-bezier(0.45, 0, 0.35, 1) calc(var(--d, 0) * 2ms + 300ms); }
+.tekening.teken .vlak { opacity: 1; transition: opacity 1200ms var(--ease) calc(var(--d, 0) * 2ms + 1500ms); }
 
 @media (max-width: 1023px) {
   .tweeluik { grid-template-columns: 1fr; gap: var(--s-4); }

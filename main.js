@@ -223,7 +223,7 @@ if (tekening && !rustig && "IntersectionObserver" in window) {
       requestAnimationFrame(() => tekening.classList.add("teken"));
       io.disconnect();
     }
-  }, { threshold: 0.35 });
+  }, { threshold: 0.55 });
   io.observe(tekening);
 }
 
