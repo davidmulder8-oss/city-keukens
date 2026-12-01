@@ -664,3 +664,19 @@ footer .logo { --h: 28px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ---------- Film ---------- */
+.film { position: relative; margin-top: var(--s-12); border-radius: var(--r-1); overflow: hidden; background: var(--nacht-950); aspect-ratio: 16 / 9; }
+.film video { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--nacht-950); }
+.film-start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-4); border: 0; padding: 0; cursor: pointer; color: var(--licht); background: linear-gradient(180deg, rgba(15,15,14,0) 40%, rgba(15,15,14,.55) 100%); font: inherit; }
+.film-knop { display: grid; place-items: center; width: 88px; height: 88px; border-radius: var(--r-rond); background: var(--geel); color: var(--nacht-950); transition: transform var(--t-kort) var(--ease), background-color var(--t-kort) var(--ease); }
+.film-knop svg { width: 32px; height: 32px; margin-left: 4px; }
+.film-start:hover .film-knop { background: var(--geel-hover); transform: scale(1.04); }
+.film-start:active .film-knop { transform: scale(.98); }
+.film-duur { padding: 6px 12px; border-radius: 999px; background: rgba(15,15,14,.72); font-size: var(--fs-14); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.film.speelt .film-start { display: none; }
+.film-maat { margin-top: var(--s-6); }
+@media (max-width: 640px) {
+  .film-knop { width: 64px; height: 64px; }
+  .film-knop svg { width: 24px; height: 24px; }
+}

@@ -268,3 +268,15 @@ if (tablist) {
 
 // ---------- Jaartal in de footer ----------
 document.querySelectorAll(".jaar").forEach(el => { el.textContent = new Date().getFullYear(); });
+
+// ---------- Film: eigen startknop, daarna gewone bediening ----------
+const film = document.querySelector("[data-film]");
+if (film) {
+  const v = film.querySelector("video");
+  film.querySelector(".film-start").addEventListener("click", () => {
+    film.classList.add("speelt");
+    v.controls = true;
+    v.play().catch(() => {});
+    v.focus();
+  });
+}
